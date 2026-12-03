@@ -228,10 +228,10 @@ export default function FounderPitchModal({ isOpen, onClose, initialData }) {
                         onChange={handleChange}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-gold-400"
                       >
-                        <option value="Idea / Concept">💡 Idea / Concept (Need ₹25L - ₹1 Cr)</option>
-                        <option value="Prototype / MVP">🛠️ Prototype / MVP Ready (Need ₹1 Cr - ₹4 Cr)</option>
-                        <option value="Active Business / Revenue">🚀 Active Business / Revenue (Need ₹4 Cr - ₹15 Cr)</option>
-                        <option value="Scaling & Expansion">📈 Scaling & Expansion (Need ₹15 Cr - ₹35 Cr+)</option>
+                        <option value="Idea / Concept">💡 Idea / Concept (Need ₹1L - ₹15L)</option>
+                        <option value="Prototype / MVP">🛠️ Prototype / MVP Ready (Need ₹15L - ₹50L)</option>
+                        <option value="Active Business / Revenue">🚀 Active Business / Revenue (Need ₹50L - ₹1 Cr)</option>
+                        <option value="Scaling & Expansion">📈 Scaling & Expansion (Need ₹1 Cr - ₹1.5 Cr)</option>
                       </select>
                     </div>
 
@@ -243,7 +243,7 @@ export default function FounderPitchModal({ isOpen, onClose, initialData }) {
                         required
                         value={formData.raiseAmount}
                         onChange={handleChange}
-                        placeholder="e.g. ₹50 Lakhs or ₹3 Crores"
+                        placeholder="e.g. ₹15 Lakhs or ₹1.25 Crores"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
                       />
                     </div>

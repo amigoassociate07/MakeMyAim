@@ -9,9 +9,11 @@ import {
   TrendingUp,
   Zap,
   ArrowRight,
-  Target
+  Target,
+  Award,
+  Briefcase
 } from 'lucide-react';
-import { BRAND_STORY, FOUNDER_MINDSET, FOUNDER_TESTIMONIALS } from '../data/ventureData';
+import { BRAND_STORY, FOUNDER_MINDSET, FOUNDER_TESTIMONIALS, GENERAL_PARTNERS } from '../data/ventureData';
 
 export default function TeamSection({ onOpenPitch }) {
   const [isOfficeHoursOpen, setIsOfficeHoursOpen] = useState(false);
@@ -52,6 +54,66 @@ export default function TeamSection({ onOpenPitch }) {
             We are not distant boardroom investors. We believe early-stage founders don't just need capital—they need an authentic partner who takes ownership of their target and helps them hit the mark.
           </p>
         </div>
+
+        {/* Founder Spotlight Card */}
+        {GENERAL_PARTNERS.map((founder, idx) => (
+          <div
+            key={idx}
+            className="glass-panel p-8 sm:p-10 rounded-3xl border border-gold-500/30 mb-10 relative overflow-hidden"
+          >
+            <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
+              {/* Monogram Emblem & Experience Pill */}
+              <div className="lg:col-span-4 flex flex-col items-start lg:items-center text-left lg:text-center space-y-4">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-gold-300 via-gold-500 to-amber-700 p-[2px] shadow-gold-glow">
+                  <div className="w-full h-full bg-[#050a1a] rounded-[22px] flex items-center justify-center border border-gold-500/30">
+                    <span className="font-serif font-bold text-2xl sm:text-3xl tracking-wider text-gold-gradient select-none">
+                      {founder.initials}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono font-bold uppercase tracking-wider">
+                  <Award className="w-3.5 h-3.5 text-gold-400" />
+                  <span>{founder.experience}</span>
+                </div>
+              </div>
+
+              {/* Founder Details & Multi-Domain Expertise */}
+              <div className="lg:col-span-8 space-y-4">
+                <div>
+                  <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-gold-400 mb-1">
+                    {founder.role}
+                  </div>
+                  <h3 className="text-2xl sm:text-4xl font-serif text-white tracking-tight">
+                    {founder.name}
+                  </h3>
+                </div>
+
+                <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
+                  {founder.bio}
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {founder.domains.map((domain) => (
+                    <span
+                      key={domain}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900/90 border border-gold-500/25 text-xs text-slate-200 font-medium"
+                    >
+                      <Briefcase className="w-3 h-3 text-gold-400" />
+                      {domain}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="p-4 rounded-2xl bg-navy-950/80 border-l-2 border-gold-400 text-xs sm:text-sm text-slate-300 italic font-serif">
+                  "{founder.quote}"
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
 
         {/* The Brand Story: Make My Aim Editorial Feature */}
         <div className="glass-panel p-8 sm:p-12 rounded-3xl border border-gold-500/25 mb-16 relative overflow-hidden">

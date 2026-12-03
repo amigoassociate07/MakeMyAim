@@ -23,8 +23,8 @@ export default function FinancialSupportSection({ onOpenPitch }) {
     {
       icon: Coins,
       title: "Direct Capital Funding",
-      badge: "₹25L to ₹35 Cr Checks",
-      description: "Direct equity investment, seed funding, and growth capital. We back bold ideas on day zero and write follow-on checks as you grow.",
+      badge: "₹1L to ₹1.5 Cr Checks",
+      description: "Direct equity investment, seed funding, and early capital. We back bold ideas on day zero and support founders as they build sustainable revenue.",
       highlights: ["No red tape or lengthy bureaucracy", "Cheques cleared in 7 to 14 days", "Founder-friendly valuation terms"]
     },
     {
@@ -70,7 +70,7 @@ export default function FinancialSupportSection({ onOpenPitch }) {
       title: "Have an idea, but no capital or financial experience?",
       description: "You don't need a finance degree to launch a successful company. Bring your passion, idea, and commitment — MakeMyAim provides both the launch capital and takes care of your financial setup from day one.",
       perks: [
-        { label: "Initial Seed Capital", desc: "₹25 Lakhs to ₹1.5 Crores to build your MVP, hire key engineers, or set up pilot production." },
+        { label: "Initial Seed Capital", desc: "₹1 Lakh to ₹75 Lakhs to build your MVP, hire key engineers, or set up pilot production." },
         { label: "Company Incorporation & Legal", desc: "We register your Private Limited entity, draft founder agreements, and set up your current account." },
         { label: "Day-1 Bookkeeping & GST", desc: "No confusion over taxes. Our finance partners set up your accounting software and file monthly returns." },
         { label: "Founder Financial Mentorship", desc: "1-on-1 monthly sessions with finance partners to ensure every rupee spent yields maximum growth." }
@@ -81,7 +81,7 @@ export default function FinancialSupportSection({ onOpenPitch }) {
       title: "Running an active business and need capital to expand?",
       description: "Already generating revenue but held back by working capital constraints or messy finances? MakeMyAim injects growth capital and optimizes your unit economics to multiply enterprise value.",
       perks: [
-        { label: "Expansion Funding", desc: "₹4 Crores to ₹35 Crores to open new locations, scale manufacturing, or invest in national marketing." },
+        { label: "Expansion Funding", desc: "₹50 Lakhs to ₹1.5 Crores to expand operations, scale manufacturing, or strengthen working capital." },
         { label: "Working Capital Lines", desc: "Structured credit lines to bridge 60-90 day payment cycles with distributors and large enterprise buyers." },
         { label: "Margin & Profit Tuning", desc: "Detailed SKU-level unit economics analysis to turn break-even products into high-margin profit drivers." },
         { label: "Audit & Due Diligence Shield", desc: "Prepare clean financial records and data rooms that impress future institutional investors and lenders." }

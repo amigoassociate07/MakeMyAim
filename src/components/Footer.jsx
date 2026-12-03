@@ -3,11 +3,12 @@ import {
   ArrowUp, 
   Send, 
   CheckCircle2, 
-  MapPin, 
-  Building2
+  Building2,
+  Compass
 } from 'lucide-react';
+import { SEO_ROUTES } from '../data/seoRoutes';
 
-export default function Footer({ onOpenPitch }) {
+export default function Footer({ onOpenPitch, onNavigate }) {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -29,6 +30,13 @@ export default function Footer({ onOpenPitch }) {
     { city: 'Indore', address: 'Vijay Nagar', state: 'Madhya Pradesh 452010' }
   ];
 
+  const handleLinkClick = (e, path, sectionId) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(path, sectionId);
+    }
+  };
+
   return (
     <footer className="border-t border-white/[0.08] bg-black/30 backdrop-blur-xl pt-20 pb-28 sm:pb-14 relative overflow-hidden">
       
@@ -38,11 +46,15 @@ export default function Footer({ onOpenPitch }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
         {/* Top Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-slate-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-slate-800/80">
           
-          {/* Brand Info (5 cols) */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="flex items-center gap-3">
+          {/* Brand Info (4 cols) */}
+          <div className="lg:col-span-4 space-y-5">
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/', null)}
+              className="inline-flex items-center gap-3"
+            >
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-amber-700 p-[1.5px] shadow-gold-glow flex-shrink-0">
                 <div className="w-full h-full bg-[#050a1a] rounded-[9.5px] flex items-center justify-center border border-gold-500/30">
                   <span className="font-extrabold text-[11px] tracking-wider bg-gradient-to-br from-white via-gold-300 to-gold-500 bg-clip-text text-transparent font-sans select-none">
@@ -58,7 +70,7 @@ export default function Footer({ onOpenPitch }) {
                   Venture Capital
                 </span>
               </div>
-            </div>
+            </a>
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               MakeMyAim is a venture capital and financial growth partner. We provide funding and financial support to bold ideas, early-stage startups, and growing businesses across India.
@@ -74,11 +86,37 @@ export default function Footer({ onOpenPitch }) {
             </div>
           </div>
 
-          {/* Office Location (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
+          {/* Sitelinks Navigation Column (3 cols) - Structured for Google Search Sitelinks */}
+          <nav aria-label="Footer Sitemap Navigation" className="lg:col-span-3 space-y-4">
+            <h4 className="text-xs font-mono uppercase tracking-widest text-slate-300 flex items-center gap-2">
+              <Compass className="w-3.5 h-3.5 text-gold-400" />
+              Explore MakeMyAim
+            </h4>
+            <ul className="space-y-2.5">
+              {SEO_ROUTES.map((route) => (
+                <li key={route.path}>
+                  <a
+                    href={route.path}
+                    onClick={(e) => handleLinkClick(e, route.path, route.sectionId)}
+                    className="group block text-xs"
+                  >
+                    <span className="font-semibold text-slate-200 group-hover:text-gold-400 transition-colors">
+                      {route.sitelinkTitle}
+                    </span>
+                    <span className="block text-[11px] text-slate-500 group-hover:text-slate-400 transition-colors">
+                      {route.shortDesc}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Office Location (2 cols) */}
+          <div className="lg:col-span-2 space-y-4">
             <h4 className="text-xs font-mono uppercase tracking-widest text-slate-300 flex items-center gap-2">
               <Building2 className="w-3.5 h-3.5 text-gold-400" />
-              Office & Headquarters
+              Headquarters
             </h4>
             <div className="space-y-3">
               {offices.map((office) => (
@@ -91,13 +129,13 @@ export default function Footer({ onOpenPitch }) {
             </div>
           </div>
 
-          {/* Dispatch / Newsletter (4 cols) */}
-          <div className="lg:col-span-4 space-y-4">
+          {/* Dispatch / Newsletter (3 cols) */}
+          <div className="lg:col-span-3 space-y-4">
             <h4 className="text-xs font-mono uppercase tracking-widest text-slate-300">
               The MakeMyAim Bharat Dispatch
             </h4>
             <p className="text-xs text-slate-400">
-              Fortnightly insights on startup fundraising, consumer brand growth, unit economics, and Virtual CFO frameworks read by 42,000+ founders and CXOs.
+              Fortnightly insights on startup fundraising, consumer brand growth, unit economics, and Virtual CFO frameworks for Indian founders.
             </p>
 
             {subscribed ? (
@@ -124,9 +162,21 @@ export default function Footer({ onOpenPitch }) {
               </form>
             )}
             <div className="flex items-center gap-4 text-xs text-slate-500 pt-1">
-              <a href="#thesis" className="hover:text-gold-400 transition-colors">Venture Capital Mandate</a>
+              <a
+                href="/sectors"
+                onClick={(e) => handleLinkClick(e, '/sectors', 'thesis')}
+                className="hover:text-gold-400 transition-colors"
+              >
+                Venture Capital Mandate
+              </a>
               <span>•</span>
-              <a href="#financial-support" className="hover:text-gold-400 transition-colors">Funding & Finances</a>
+              <a
+                href="/funding-support"
+                onClick={(e) => handleLinkClick(e, '/funding-support', 'financial-support')}
+                className="hover:text-gold-400 transition-colors"
+              >
+                Funding & Finances
+              </a>
             </div>
           </div>
 

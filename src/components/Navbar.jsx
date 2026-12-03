@@ -2,11 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { 
   Send, 
   X, 
-  ChevronRight,
-  ArrowRight
+  ChevronRight
 } from 'lucide-react';
+import { SEO_ROUTES } from '../data/seoRoutes';
 
-export default function Navbar({ onOpenPitch, isMenuOpen: propIsMenuOpen, setIsMenuOpen: propSetIsMenuOpen }) {
+export default function Navbar({ onOpenPitch, onNavigate, isMenuOpen: propIsMenuOpen, setIsMenuOpen: propSetIsMenuOpen }) {
   const [scrolled, setScrolled] = useState(false);
   const [internalMenuOpen, setInternalMenuOpen] = useState(false);
 
@@ -33,14 +33,15 @@ export default function Navbar({ onOpenPitch, isMenuOpen: propIsMenuOpen, setIsM
     };
   }, [isMenuOpen]);
 
-  const navLinks = [
-    { num: '01', name: 'Sectors & Scope', href: '#thesis', desc: 'Tech, D2C, AgriTech, MSME & Health' },
-    { num: '02', name: 'Funding & Finances', href: '#financial-support', desc: 'Direct Capital + Virtual CFO Support' },
-    { num: '03', name: 'Guided Ventures', href: '#portfolio', desc: 'Flagship Portfolio & Showcase' },
-    { num: '04', name: 'Valuation Model', href: '#simulator', desc: 'Model Your Raise & Runway' },
-    { num: '05', name: 'Our Mindset & Vision', href: '#team', desc: 'Hands-on Guidance & Founder Principles' },
-    { num: '06', name: 'FAQ', href: '#faq', desc: 'Criteria, Speed & Diligence Process' }
-  ];
+  const handleRouteClick = (e, path, sectionId, closeDrawer = false) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(path, sectionId);
+    }
+    if (closeDrawer) {
+      setIsMenuOpen(false);
+    }
+  };
 
   return (
     <>
@@ -55,7 +56,11 @@ export default function Navbar({ onOpenPitch, isMenuOpen: propIsMenuOpen, setIsM
           <div className="flex items-center justify-between">
             
             {/* Brand Logo - Styled with Luxury Editorial Presence */}
-            <a href="#" className="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0">
+            <a
+              href="/"
+              onClick={(e) => handleRouteClick(e, '/', null)}
+              className="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0"
+            >
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-amber-700 p-[1.5px] shadow-gold-glow transition-all duration-300 group-hover:scale-105 flex-shrink-0">
                 <div className="w-full h-full bg-[#050a1a] rounded-[9.5px] flex items-center justify-center border border-gold-500/30">
                   <span className="font-extrabold text-[10px] sm:text-[11px] tracking-wider bg-gradient-to-br from-white via-gold-300 to-gold-500 bg-clip-text text-transparent font-sans select-none">
@@ -74,14 +79,15 @@ export default function Navbar({ onOpenPitch, isMenuOpen: propIsMenuOpen, setIsM
             </a>
 
             {/* Desktop Navigation Links (>= 1024px) - Cleanly right-aligned, NO hamburger on full screen */}
-            <nav className="hidden lg:flex items-center gap-5 xl:gap-8 flex-shrink-0">
-              {navLinks.map((link) => (
+            <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 xl:gap-8 flex-shrink-0">
+              {SEO_ROUTES.map((route) => (
                 <a
-                  key={link.name}
-                  href={link.href}
+                  key={route.path}
+                  href={route.path}
+                  onClick={(e) => handleRouteClick(e, route.path, route.sectionId)}
                   className="text-[11px] xl:text-xs uppercase tracking-[0.14em] xl:tracking-[0.16em] font-medium text-slate-300 hover:text-gold-400 transition-colors duration-200 relative py-1 whitespace-nowrap group"
                 >
-                  {link.name}
+                  {route.navLabel}
                   <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gold-400 transition-all duration-300 group-hover:w-full" />
                 </a>
               ))}
@@ -147,22 +153,22 @@ export default function Navbar({ onOpenPitch, isMenuOpen: propIsMenuOpen, setIsM
 
                 {/* Navigation Links inside Drawer */}
                 <div className="space-y-2">
-                  {navLinks.map((link) => (
+                  {SEO_ROUTES.map((route) => (
                     <a
-                      key={link.name}
-                      href={link.href}
-                      onClick={() => setIsMenuOpen(false)}
+                      key={route.path}
+                      href={route.path}
+                      onClick={(e) => handleRouteClick(e, route.path, route.sectionId, true)}
                       className="p-3.5 rounded-xl bg-navy-900/60 hover:bg-navy-800/90 border border-navy-700/60 hover:border-gold-500/50 transition-all flex items-center justify-between group shadow-sm"
                     >
                       <div>
                         <div className="flex items-center gap-2.5">
-                          <span className="text-[10px] font-mono text-gold-400 font-bold">{link.num}</span>
+                          <span className="text-[10px] font-mono text-gold-400 font-bold">{route.num}</span>
                           <span className="text-sm font-semibold text-white group-hover:text-gold-300 transition-colors">
-                            {link.name}
+                            {route.navLabel}
                           </span>
                         </div>
                         <div className="text-[11px] text-slate-400 mt-0.5 pl-6 font-light">
-                          {link.desc}
+                          {route.shortDesc}
                         </div>
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-gold-400 group-hover:translate-x-1 transition-all flex-shrink-0" />

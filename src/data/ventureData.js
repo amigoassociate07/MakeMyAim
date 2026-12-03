@@ -149,16 +149,16 @@ export const FOUNDER_MINDSET = {
 
 export const GENERAL_PARTNERS = [
   {
-    name: "MakeMyAim Investment Leadership",
-    role: "Founding Partner & Venture Lead",
-    focus: "Early Startups, New Ideas & Financial Architecture",
-    bio: "Dedicated venture partner and mentor working directly with founders across India. Passionate about empowering first-time builders with conviction capital, hands-on virtual CFO services, and practical go-to-market guidance.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80",
-    credentials: ["Direct Founder Mentorship", "Seed Conviction Capital", "Virtual CFO & Financial Steering"],
+    name: "Mr. Ganpat Rao Jadhav",
+    initials: "GRJ",
+    role: "Founder & Managing Partner",
+    experience: "40+ Years Experience",
+    domains: ["Automobile Industry", "Real Estate", "Multi-Domain Venture Building", "Financial Strategy"],
+    focus: "Automobile, Real Estate, Early Startups & Business Execution",
+    bio: "Bringing over 40 years of seasoned leadership across multiple industries including the automobile and real estate sectors, Mr. Ganpat Rao Jadhav founded MakeMyAim to empower ambitious builders with practical business wisdom, capital discipline, and unwavering execution support.",
+    credentials: ["40+ Years Multi-Domain Experience", "Automobile & Real Estate Veteran", "Direct Capital & CFO Mentorship"],
     investmentsLed: ["Flagship Portfolio Ventures"],
-    linkedIn: "#",
-    twitter: "#",
-    quote: "You don't need a finished product to approach us. If you have clarity on the problem, relentless work ethic, and a bold vision, MakeMyAim is in your corner."
+    quote: "You don't need a finished product to approach us. With 40+ years of building across automobile, real estate, and emerging ventures, we stand beside founders who have clarity, integrity, and the will to execute."
   }
 ];
 

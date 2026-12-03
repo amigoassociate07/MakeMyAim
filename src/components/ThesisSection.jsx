@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  BrainCircuit, 
-  Bot, 
-  Cpu, 
-  Dna, 
-  Zap, 
-  ArrowUpRight, 
-  CheckCircle2, 
-  Target, 
+import {
+  BrainCircuit,
+  Bot,
+  Cpu,
+  Dna,
+  Zap,
+  ArrowUpRight,
+  CheckCircle2,
+  Target,
   Quote,
   Lightbulb
 } from 'lucide-react';
@@ -33,7 +33,7 @@ export default function ThesisSection({ onSelectSectorFilter }) {
       <div className="ambient-glow-gold w-[500px] h-[500px] top-1/2 -left-48 opacity-25"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        
+
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div>
@@ -46,7 +46,7 @@ export default function ThesisSection({ onSelectSectorFilter }) {
             </h2>
           </div>
           <p className="text-slate-400 max-w-lg text-sm sm:text-base font-light leading-relaxed">
-            Whether you have a breakthrough idea on a whiteboard, an early prototype, or an active business generating revenue — we provide stage-appropriate capital from ₹25 Lakhs to ₹35 Crores.
+            Whether you have a breakthrough idea on a whiteboard, an early prototype, or an active business generating revenue — we provide stage-appropriate capital from ₹1 Lakh to ₹1.5 Crores.
           </p>
         </div>
 
@@ -59,17 +59,15 @@ export default function ThesisSection({ onSelectSectorFilter }) {
               <button
                 key={pillar.id}
                 onClick={() => setActiveTab(pillar.id)}
-                className={`flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-300 border ${
-                  isActive
+                className={`flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-300 border ${isActive
                     ? 'bg-navy-800 text-white border-gold-400/90 shadow-gold-glow'
                     : 'bg-navy-900/60 text-slate-300 border-navy-700/80 hover:border-gold-500/50 hover:text-white'
-                }`}
+                  }`}
               >
                 <TabIcon className={`w-4 h-4 ${isActive ? 'text-gold-400' : 'text-slate-400'}`} />
                 <span>{pillar.title}</span>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
-                  isActive ? 'bg-gold-500/20 text-gold-300 font-bold' : 'bg-navy-950 text-slate-400'
-                }`}>
+                <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${isActive ? 'bg-gold-500/20 text-gold-300 font-bold' : 'bg-navy-950 text-slate-400'
+                  }`}>
                   {pillar.allocation}
                 </span>
               </button>
@@ -79,12 +77,12 @@ export default function ThesisSection({ onSelectSectorFilter }) {
 
         {/* Active Pillar Showcase Card */}
         <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-white/[0.08] relative overflow-hidden">
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* Left Content (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
-              
+
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-gold-500/10 border border-gold-400/30 flex items-center justify-center text-gold-400 shadow-gold-glow">
                   <IconComponent className="w-6 h-6" />
@@ -111,7 +109,7 @@ export default function ThesisSection({ onSelectSectorFilter }) {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {activePillar.focusAreas.map((area, idx) => (
-                    <div 
+                    <div
                       key={idx}
                       className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-200"
                     >
@@ -134,7 +132,7 @@ export default function ThesisSection({ onSelectSectorFilter }) {
 
             {/* Right Meta Card (5 cols) */}
             <div className="lg:col-span-5 bg-navy-950/90 border border-gold-500/20 rounded-2xl p-6 space-y-5 shadow-navy-depth">
-              
+
               <div className="flex items-center justify-between pb-4 border-b border-slate-800">
                 <span className="text-xs font-mono uppercase text-slate-400">Capital Commitment</span>
                 <span className="text-sm font-bold text-gold-400 font-mono">{activePillar.allocation}</span>
@@ -163,11 +161,11 @@ export default function ThesisSection({ onSelectSectorFilter }) {
                 <a
                   href="#portfolio"
                   onClick={() => {
-                    const sectorKey = 
+                    const sectorKey =
                       activePillar.id === 'new-ideas-tech' ? 'ai' :
-                      activePillar.id === 'consumer-d2c' ? 'consumer' :
-                      activePillar.id === 'agri-rural' ? 'agri' :
-                      activePillar.id === 'manufacturing-msme' ? 'manufacturing' : 'health';
+                        activePillar.id === 'consumer-d2c' ? 'consumer' :
+                          activePillar.id === 'agri-rural' ? 'agri' :
+                            activePillar.id === 'manufacturing-msme' ? 'manufacturing' : 'health';
                     onSelectSectorFilter(sectorKey);
                   }}
                   className="w-full py-3 px-4 rounded-xl text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700 flex items-center justify-center gap-2 transition-colors hover:border-gold-400/50"

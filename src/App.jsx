@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ThesisSection from './components/ThesisSection';
@@ -10,13 +10,63 @@ import InsightsSection from './components/InsightsSection';
 import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
 import FounderPitchModal from './components/FounderPitchModal';
+import { getRouteByPath, SITE_ORIGIN } from './data/seoRoutes';
 import { Send } from 'lucide-react';
+
+function applyRouteMeta(route) {
+  document.title = route.title;
+  const descMeta = document.querySelector('meta[name="description"]');
+  if (descMeta) descMeta.setAttribute('content', route.description);
+  const canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (canonicalLink) {
+    canonicalLink.setAttribute('href', `${SITE_ORIGIN}${route.path === '/' ? '/' : route.path}`);
+  }
+}
 
 export default function App() {
   const [isPitchOpen, setIsPitchOpen] = useState(false);
   const [pitchData, setPitchData] = useState(null);
   const [selectedSector, setSelectedSector] = useState('all');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navigateToRoute = useCallback((path, sectionId = null, pushHistory = true) => {
+    const route = getRouteByPath(path);
+    applyRouteMeta(route);
+
+    if (pushHistory && window.location.pathname !== route.path) {
+      window.history.pushState({ path: route.path }, route.title, route.path);
+    }
+
+    const targetId = sectionId || route.sectionId;
+    if (targetId) {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  useEffect(() => {
+    const initialRoute = getRouteByPath(window.location.pathname);
+    applyRouteMeta(initialRoute);
+
+    if (initialRoute.sectionId) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(initialRoute.sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    const handlePopState = () => {
+      const nextRoute = getRouteByPath(window.location.pathname);
+      navigateToRoute(nextRoute.path, nextRoute.sectionId, false);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [navigateToRoute]);
 
   const handleOpenPitch = (initialData = null) => {
     setPitchData(initialData);
@@ -25,10 +75,7 @@ export default function App() {
 
   const handleSelectSectorFromThesis = (sectorKey) => {
     setSelectedSector(sectorKey);
-    const element = document.getElementById('portfolio');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    navigateToRoute('/guided-ventures', 'portfolio');
   };
 
   return (
@@ -39,16 +86,14 @@ export default function App() {
         onOpenPitch={() => handleOpenPitch(null)} 
         isMenuOpen={isMenuOpen}
         setIsMenuOpen={setIsMenuOpen}
+        onNavigate={navigateToRoute}
       />
 
       {/* Main Content Sections */}
       <main className="flex-grow">
         <Hero 
           onOpenPitch={() => handleOpenPitch(null)} 
-          onOpenThesis={() => {
-            const el = document.getElementById('thesis');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}
+          onOpenThesis={() => navigateToRoute('/sectors', 'thesis')}
         />
 
         <ThesisSection 
@@ -83,6 +128,7 @@ export default function App() {
       {/* Footer */}
       <Footer 
         onOpenPitch={() => handleOpenPitch(null)} 
+        onNavigate={navigateToRoute}
       />
 
       {/* Pitch Modal */}
