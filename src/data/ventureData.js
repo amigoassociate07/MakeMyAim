@@ -151,7 +151,7 @@ export const GENERAL_PARTNERS = [
   {
     name: "Mr. Ganpat Rao Jadhav",
     initials: "GRJ",
-    role: "Founder & Managing Partner",
+    role: "Founder",
     experience: "40+ Years Experience",
     domains: ["Automobile Industry", "Real Estate", "Multi-Domain Venture Building", "Financial Strategy"],
     focus: "Automobile, Real Estate, Early Startups & Business Execution",
